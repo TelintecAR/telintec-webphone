@@ -1,0 +1,14 @@
+/phone/jssip.min.js
+/dist/
+node_modules/
+.env
+.env.*
+*.bak
+*.bak.*
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db

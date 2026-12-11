@@ -1,0 +1,1 @@
+if(!window.WEBPHONE_READY){document.getElementById('loginBtn').disabled=true;const el=document.getElementById('notice');el.textContent='No se pudo iniciar WebPhone. Verificá que jssip.min.js y app.js estén instalados.';el.hidden=false;}

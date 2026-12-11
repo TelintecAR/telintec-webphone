@@ -20,6 +20,8 @@ Confirmar HTTPS, WSS, certificado válido, ICE y conectividad RTP. La ruta usada
 Consultar `fwconsole setting HTTPWEBSOCKETMODE`. Solo si la central usa Chan_SIP para WebRTC y ningún otro servicio depende de PJSIP WSS, configurar `fwconsole setting HTTPWEBSOCKETMODE sip`. Revisar cambios pendientes y llamadas activas antes de aplicar configuración. Comprobar `websocket_enabled=true` en sip_general_additional.conf. No editar archivos generados.
 
 Crear un interno de pruebas libre desde Applications > Extensions > Add Chan_SIP Extension. 
+
+```ini
 Configurar en Extension > Advanced
 Enable AVPF = yes
 Force AVP = yes
@@ -32,6 +34,7 @@ DTMF Signaling = RFC2833
 Allowed Codes = alaw, ulaw
 DTLS Verify = fingerprint
 DTLS Setup = act/pass.
+```
 
 Si FreePBX no genera DTLS, comprobar orden de includes de sip.conf y respaldar sip_custom_post.conf fuera de la raíz web. 
 Añadir a la sección del interno (ejemplo 9901, sustituir por el real):

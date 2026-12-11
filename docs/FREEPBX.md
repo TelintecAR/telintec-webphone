@@ -13,13 +13,28 @@ asterisk -rx 'rtp show settings'
 asterisk -rx 'pjsip show transports'
 ```
 
-Confirmar HTTPS, WSS, certificado válido, ICE y conectividad RTP. La ruta usada en ELX es `/asterisk/ws`, puerto 8089. Otros servidores pueden usar `/ws`. Verificar certificado con `openssl s_client -connect HOST:8089 -servername HOST -verify_hostname HOST </dev/null`.
+Confirmar HTTPS, WSS, certificado válido, ICE y conectividad RTP. La ruta usada en FreePBX es `/asterisk/ws`, puerto 8089. Otros servidores pueden usar `/ws`. Verificar certificado con `openssl s_client -connect HOST:8089 -servername HOST -verify_hostname HOST </dev/null`.
 
 ## Chan_SIP (perfil probado en FreePBX)
 
 Consultar `fwconsole setting HTTPWEBSOCKETMODE`. Solo si la central usa Chan_SIP para WebRTC y ningún otro servicio depende de PJSIP WSS, configurar `fwconsole setting HTTPWEBSOCKETMODE sip`. Revisar cambios pendientes y llamadas activas antes de aplicar configuración. Comprobar `websocket_enabled=true` en sip_general_additional.conf. No editar archivos generados.
 
-Crear un interno de pruebas libre desde Applications > Extensions > Add Chan_SIP Extension. Configurar WSS, AVPF, Force AVP, ICE, RTCP Mux, encryption, directmedia=no, NAT force_rport,comedia, RFC2833 y alaw/ulaw. Habilitar DTLS con fingerprint y actpass. Si FreePBX no genera DTLS, comprobar orden de includes de sip.conf y respaldar sip_custom_post.conf fuera de la raíz web. Añadir a la sección del interno (ejemplo 9901, sustituir por el real):
+Crear un interno de pruebas libre desde Applications > Extensions > Add Chan_SIP Extension. 
+Configurar en Extension > Advanced
+Enable AVPF = yes
+Force AVP = yes
+Enable ICE Support = yes
+Enable RTCP Mux = yes
+Enable Encryption = yes (SRTP only)
+Transport = All - WSS Primary
+NAT Mode = force_rport,comedia
+DTMF Signaling = RFC2833
+Allowed Codes = alaw, ulaw
+DTLS Verify = fingerprint
+DTLS Setup = act/pass.
+
+Si FreePBX no genera DTLS, comprobar orden de includes de sip.conf y respaldar sip_custom_post.conf fuera de la raíz web. 
+Añadir a la sección del interno (ejemplo 9901, sustituir por el real):
 
 ```ini
 [9901](+)

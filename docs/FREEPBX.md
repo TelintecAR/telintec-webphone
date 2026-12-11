@@ -15,7 +15,7 @@ asterisk -rx 'pjsip show transports'
 
 Confirmar HTTPS, WSS, certificado válido, ICE y conectividad RTP. La ruta usada en ELX es `/asterisk/ws`, puerto 8089. Otros servidores pueden usar `/ws`. Verificar certificado con `openssl s_client -connect HOST:8089 -servername HOST -verify_hostname HOST </dev/null`.
 
-## Chan_SIP (perfil probado en ELX)
+## Chan_SIP (perfil probado en FreePBX)
 
 Consultar `fwconsole setting HTTPWEBSOCKETMODE`. Solo si la central usa Chan_SIP para WebRTC y ningún otro servicio depende de PJSIP WSS, configurar `fwconsole setting HTTPWEBSOCKETMODE sip`. Revisar cambios pendientes y llamadas activas antes de aplicar configuración. Comprobar `websocket_enabled=true` en sip_general_additional.conf. No editar archivos generados.
 

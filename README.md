@@ -2,6 +2,8 @@
 
 Softphone empresarial basado en JsSIP y WebRTC para FreePBX/Asterisk. Versión del repositorio: **0.5.3**. Incluye llamadas entrantes/salientes, DTMF, mute, hold, historial local, DND y branding TELINTEC.
 
+<img width="1207" height="872" alt="image" src="https://github.com/user-attachments/assets/a9f6a6a5-5496-4e89-8561-b30eebabc094" />
+
 ## Instalación
 
 Consultar [INSTALL](docs/INSTALL.md), [FreePBX](docs/FREEPBX.md), [seguridad](docs/SECURITY.md) y [diagnóstico](docs/TROUBLESHOOTING.md). No requiere Node.js en la PBX. JsSIP 3.10.0 se obtiene de su distribución oficial; no se incluye en el repositorio.

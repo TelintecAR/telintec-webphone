@@ -36,6 +36,12 @@ DTLS Verify = fingerprint
 DTLS Setup = act/pass.
 ```
 
+En Settings > Asterisk SIP Setings > SIP Legacy Settings asegura bajar hasta el final de la pagina y tener configurado:
+
+```ini
+transport = udp,wss,tcp
+```
+
 Si FreePBX no genera DTLS, comprobar orden de includes de sip.conf y respaldar sip_custom_post.conf fuera de la raíz web. 
 Añadir a la sección del interno (ejemplo 9901, sustituir por el real):
 

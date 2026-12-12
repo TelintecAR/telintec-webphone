@@ -5,20 +5,12 @@
 
 
 
-## Diagnóstico (solo lectura)
+## IMPORTANTE
 
-```bash
-asterisk -rx 'core show version'
-fwconsole --version
-asterisk -rx 'http show status'
-asterisk -rx 'module show like chan_sip'
-asterisk -rx 'module show like res_http_websocket'
-asterisk -rx 'module show like res_srtp'
-asterisk -rx 'rtp show settings'
-asterisk -rx 'pjsip show transports'
-```
+Es necesario tener certificados SSL validos para el funcionamiento del sercicios del webphone, es valido certificados del tipo Let's Encrypt.
+Verificar certificado con `openssl s_client -connect HOST:8089 -servername HOST -verify_hostname HOST </dev/null`.
 
-Confirmar HTTPS, WSS, certificado válido, ICE y conectividad RTP. La ruta usada en FreePBX es `/asterisk/ws`, puerto 8089. Otros servidores pueden usar `/ws`. Verificar certificado con `openssl s_client -connect HOST:8089 -servername HOST -verify_hostname HOST </dev/null`.
+La ruta usada en dependiendo de la version de FreePBX es `/asterisk/ws`, puerto 8089, algunas versiones pueden usar `/ws`. 
 
 ## Chan_SIP (perfil probado en FreePBX)
 
